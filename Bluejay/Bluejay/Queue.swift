@@ -255,11 +255,11 @@ class Queue {
     }
 
     func isReading(characteristic: CharacteristicIdentifier) -> Bool {
-        if let readOperation = queue.first as? ReadOperation, case .running = readOperation.state {
-            return true
-        } else {
+        guard let readOperation = queue.first as? ReadOperation, case .running = readOperation.state else {
             return false
         }
+
+        return readOperation.characteristicIdentifier == characteristic
     }
 
     func willEndListen(on characteristic: CharacteristicIdentifier) -> Bool {
