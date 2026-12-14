@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.8.11] - 2026-12-14
 ### Fixed
 - Fix crash in `ReadCharacteristic.process(event:)` when a value update for another characteristic (e.g. a notification whose listen was not installed yet) arrived while a read was running: `Queue.isReading(characteristic:)` ignored its argument and routed the update to the running read, which trapped; such an update is now ignored
 
