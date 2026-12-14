@@ -16,6 +16,10 @@ let package = Package(
         .target(
             name: "Bluejay",
             path: "Bluejay/Bluejay"),
+        .testTarget(
+            name: "BluejayTests",
+            dependencies: ["Bluejay"],
+            path: "Bluejay/BluejayTests"),
     ],
     swiftLanguageVersions: [.v5]
 )

@@ -14,5 +14,8 @@ protocol Operation: Queueable {
     var peripheral: CBPeripheral { get }
 }
 
-/// An even more specific Queueable, albeit empty, to allow specifying a read operation without having to deal with the read operation's generics.
-protocol ReadOperation: Operation {}
+/// An even more specific Queueable, to allow specifying a read operation without having to deal with the read operation's generics.
+protocol ReadOperation: Operation {
+    /// The characteristic being read.
+    var characteristicIdentifier: CharacteristicIdentifier { get }
+}

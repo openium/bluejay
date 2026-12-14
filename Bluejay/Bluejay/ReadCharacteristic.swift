@@ -22,7 +22,7 @@ class ReadCharacteristic<T: Receivable>: ReadOperation {
     var peripheral: CBPeripheral
 
     /// The characteristic to read from.
-    private var characteristicIdentifier: CharacteristicIdentifier
+    let characteristicIdentifier: CharacteristicIdentifier
 
     /// Callback for the read attempt.
     private var callback: ((ReadResult<T>) -> Void)?
@@ -53,8 +53,10 @@ class ReadCharacteristic<T: Receivable>: ReadOperation {
 
     func process(event: Event) {
         if case .didReadCharacteristic(let readFrom, let value) = event {
-            if readFrom.uuid != characteristicIdentifier.uuid {
-                preconditionFailure("Expecting read from \(characteristicIdentifier.description), but actually read from \(readFrom.uuid)")
+            // A stray value update (e.g. a notification on a characteristic whose listen is not installed yet) must not complete this read.
+            guard characteristicIdentifier == readFrom else {
+                debugLog("Expecting read from \(characteristicIdentifier.description), but actually read from \(readFrom.uuid). Value ignored.")
+                return
             }
 
             state = .completed
